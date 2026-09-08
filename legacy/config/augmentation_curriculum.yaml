@@ -1,0 +1,30 @@
+# Curriculum learning schedule
+# Gradually increase difficulty during generation
+
+curriculum:
+  - phase: "easy"
+    epochs_or_samples: 10000
+    augmentation:
+      gaussian_blur_prob: 0.05
+      jpeg_quality_range: [85, 100]
+      brightness_range: [0.95, 1.05]
+      dirt_prob: 0.0
+      rain_prob: 0.0
+      
+  - phase: "medium"
+    epochs_or_samples: 20000
+    augmentation:
+      gaussian_blur_prob: 0.2
+      jpeg_quality_range: [70, 90]
+      brightness_range: [0.8, 1.2]
+      dirt_prob: 0.15
+      rain_prob: 0.05
+      
+  - phase: "hard"
+    epochs_or_samples: 20000
+    augmentation:
+      gaussian_blur_prob: 0.4
+      jpeg_quality_range: [50, 80]
+      brightness_range: [0.6, 1.4]
+      dirt_prob: 0.3
+      rain_prob: 0.15

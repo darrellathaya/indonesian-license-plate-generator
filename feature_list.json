@@ -1,0 +1,71 @@
+{
+  "project": "indonesian-license-plate-generator",
+  "approach": "1:1 architectural port of license-plate-generator-master, Indonesian-ized",
+  "states": ["not_started", "in_progress", "passing", "blocked"],
+  "features": [
+    {
+      "id": "port-core",
+      "title": "Port master pipeline (asset_manager, plate_generator, transformations, pascal_voc, main)",
+      "description": "Faithful port of the glyph-compositing architecture with Indonesian dynamic layout (prefix/number/suffix + expiry), annotation mask, perspective warp, background fill, YOLO label emission.",
+      "verification": "python main.py runs end-to-end and writes imgs/anns/labels.",
+      "state": "passing",
+      "evidence": "2026-08-01: main.py --count 12 --seed 0 produced scenes + masks + YOLO labels; label file shows class 36 (plate) + per-char classes."
+    },
+    {
+      "id": "indonesian-config",
+      "title": "Indonesian config (json + jsonnet), classes, regions",
+      "description": "project_configurations.json (runtime) + .jsonnet (source); 37-class scheme (0-9, A-Z, plate); region-code table with population weights.",
+      "verification": "config loads; classes.txt has 37 entries; sampling produces valid plates.",
+      "state": "passing",
+      "evidence": "2026-08-01: config loads via json fallback; classes.txt=37; sampled B/DR/DK/DB/W plates look correct."
+    },
+    {
+      "id": "plate-templates",
+      "title": "4 Indonesian plate templates (generated, no font)",
+      "description": "white/black/yellow/red RGBA templates at 860x270 with rounded corners + inner border; per-variant text colour applied at composite time.",
+      "verification": "scripts/make_plates.py writes 4 PNGs; variants render with correct colours.",
+      "state": "passing",
+      "evidence": "2026-08-01: output/sheets/variants.png eyeballed — all 4 correct, text colour per variant."
+    },
+    {
+      "id": "glyph-baker",
+      "title": "Font-swappable glyph baker",
+      "description": "scripts/bake_glyphs.py renders 0-9, A-Z, mini digits + dot from a TTF to BGRA silhouettes. Auto-detects symbol-mapped (encoding=\"symb\") vs unicode TTFs so a dropped-in font doesn't need special-casing.",
+      "verification": "baker populates components/{numbers,letters,mini_numbers}; pipeline consumes them.",
+      "state": "passing",
+      "evidence": "2026-09-08: baked 46 glyphs + dot from fonts/Indonesia License Plate.ttf (encoding=symb, auto-detected); documented in components/README.md and fonts/README.md."
+    },
+    {
+      "id": "detection-scene-run",
+      "title": "Detection scenes + plate boxes (priority)",
+      "description": "Warp plate onto background, emit plate bbox (class 36) in YOLO.",
+      "verification": "visual: box hugs the warped plate.",
+      "state": "passing",
+      "evidence": "2026-08-01: output/sheets/scene_boxed.png — red plate box tightly bounds the warped plate."
+    },
+    {
+      "id": "final-font",
+      "title": "Source + bake the real Indonesian-plate font",
+      "description": "Replace provisional fe.ttf glyphs with the chosen font; re-bake.",
+      "verification": "glyphs re-baked; variants re-eyeballed.",
+      "state": "passing",
+      "evidence": "2026-09-08: owner dropped in fonts/Indonesia License Plate.ttf (task.md H1 option A -- personal-use-only licence, unresolved for commercial/redistributed use, see fonts/README.md); re-baked and re-eyeballed via scripts/preview.py -> docs/samples/variants.png."
+    },
+    {
+      "id": "backgrounds",
+      "title": "Varied backgrounds (e.g. COCO fetch) + realistic placement",
+      "description": "Fetch/point at many backgrounds; random plate scale/position instead of centred.",
+      "verification": "scenes show varied backdrops; boxes still correct.",
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "ocr-crops",
+      "title": "OCR crop product (CSV text + per-char boxes)",
+      "description": "Tight crops with text labels and per-character boxes from the same core.",
+      "verification": "crops + labels round-trip.",
+      "state": "not_started",
+      "evidence": ""
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "project": "indonesian-license-plate-generator",
+  "spec": "docs/SPEC.md",
+  "states": ["not_started", "in_progress", "passing", "blocked"],
+  "features": [
+    {
+      "id": "project-skeleton",
+      "title": "Package skeleton, CLI stub, init.sh, artifacts",
+      "description": "src-layout ilpg package, argparse CLI with stub subcommands, pyproject, init.sh bootstrap, pytest wired up, legacy prototype moved aside.",
+      "verification": "./init.sh succeeds; pytest passes; ilpg --help works.",
+      "depends_on": [],
+      "state": "passing",
+      "evidence": "2026-07-12: ./init.sh smoke check OK; pytest 4 passed."
+    },
+    {
+      "id": "plate-content",
+      "title": "Plate text sampler (region codes, number, suffix, expiry)",
+      "description": "Real Indonesian region-code table with configurable weights; number 1-9999 without leading zeros with configurable digit-count distribution; 1-3 letter suffix with configurable alphabet; expiry MM.YY. Deterministic under seed.",
+      "verification": "pytest: format validity, determinism, distribution sanity.",
+      "depends_on": ["project-skeleton"],
+      "state": "passing",
+      "evidence": "2026-07-12: pytest 30 passed (format regex, determinism, distribution, validation); manual sample print looks correct."
+    },
+    {
+      "id": "plate-templates",
+      "title": "Plate variant templates (geometry + colors)",
+      "description": "Template definitions for white/black/yellow/red variants: plate dimensions, colors, border, character layout boxes, expiry-row placement.",
+      "verification": "pytest: layout boxes stay inside plate bounds for all variants and content lengths.",
+      "depends_on": ["plate-content"],
+      "state": "passing",
+      "evidence": "2026-07-12: pytest 51 passed (bounds, ordering, gaps, centering, overflow rejection for all 4 styles at min/max content)."
+    },
+    {
+      "id": "font-management",
+      "title": "Font sourcing and loading",
+      "description": "Source an openly licensed font close to real Indonesian plates; keep fe.ttf as secondary; loader with per-sample font selection. Flag fidelity gaps honestly if no faithful free font exists.",
+      "verification": "pytest: fonts load and render all charset glyphs; license files present.",
+      "depends_on": ["project-skeleton"],
+      "state": "passing",
+      "evidence": "2026-07-13: Barlow Condensed SemiBold (OFL) bundled as primary, fe.ttf secondary (lacks '.'; coverage-aware selection handles it). pytest 63 passed incl. provenance checks."
+    },
+    {
+      "id": "plate-renderer",
+      "title": "Clean plate renderer with per-character boxes",
+      "description": "Render PlateContent onto a variant template with a chosen font; return image + per-character and plate-level boxes that exactly match drawn pixels.",
+      "verification": "pytest: box/pixel agreement checks; visual contact sheet output/sheets/renderer.png eyeballed.",
+      "depends_on": ["plate-templates", "font-management"],
+      "state": "passing",
+      "evidence": "2026-07-13: pytest 75 passed (ink-in-box, tightness, no stray ink outside boxes, determinism); output/sheets/renderer.png eyeballed — all 4 variants correct, boxes hug glyphs."
+    },
+    {
+      "id": "asset-overlays",
+      "title": "Asset overlays (dirt, rivets, cracks, holes)",
+      "description": "Alpha-blend PNG assets from assets/ with configurable probability and placement; must not invalidate character boxes.",
+      "verification": "pytest: blending bounds and probability config; visual sheet.",
+      "depends_on": ["plate-renderer"],
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "photometric-augment",
+      "title": "Photometric augmentations",
+      "description": "Blur (gaussian/motion), brightness/contrast, JPEG artifacts, sensor noise, shadows; probability-configured; label-preserving.",
+      "verification": "pytest: shape/dtype/label invariance, determinism under seed; visual sheet.",
+      "depends_on": ["plate-renderer"],
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "geometric-augment",
+      "title": "Geometric augmentations with box transforms",
+      "description": "Perspective/rotation/scale warps that transform all boxes consistently with pixels.",
+      "verification": "pytest: warped boxes still tightly contain warped glyph pixels; visual sheet with drawn boxes.",
+      "depends_on": ["plate-renderer"],
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "background-downloader",
+      "title": "COCO val2017 background fetcher",
+      "description": "ilpg download-backgrounds: resumable download + extraction to data/backgrounds/, integrity-checked, with --limit subset option.",
+      "verification": "pytest against a tiny fixture zip; manual run downloads real subset.",
+      "depends_on": ["project-skeleton"],
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "scene-compositor",
+      "title": "Scene compositor for detection",
+      "description": "Paste augmented plates into background images at plausible scale/position; emit plate bbox in scene coordinates.",
+      "verification": "pytest: bbox agreement after compositing; visual sheet with drawn boxes.",
+      "depends_on": ["geometric-augment", "background-downloader"],
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "exporters",
+      "title": "CSV / YOLO / VOC exporters + splits",
+      "description": "Write crops (CSV text labels + per-char YOLO/VOC) and scenes (plate-box YOLO/VOC) with deterministic train/val/test splits and a classes file.",
+      "verification": "pytest: files parse back and round-trip to source labels.",
+      "depends_on": ["plate-renderer"],
+      "state": "passing",
+      "evidence": "2026-07-13: pytest 85 passed — YOLO/VOC/CSV all round-trip to source boxes (<=0.51px), deterministic splits, classes.txt (37 classes)."
+    },
+    {
+      "id": "cli-pipeline",
+      "title": "End-to-end generate command",
+      "description": "YAML config + CLI overrides drives content->render->augment->composite->export for both products; multiprocessing; fully seeded.",
+      "verification": "pytest e2e on small counts: expected file counts, valid labels, same seed => identical dataset.",
+      "depends_on": ["asset-overlays", "photometric-augment", "scene-compositor", "exporters"],
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "smoke-train-validation",
+      "title": "Label-learnability smoke train (verification only)",
+      "description": "Script (train extra) that trains a tiny CRNN on a small easy generated set, CPU-only, minutes; passes if val accuracy clears threshold, proving labels are learnable.",
+      "verification": "Documented run with metrics recorded in claude-progress.md.",
+      "depends_on": ["cli-pipeline"],
+      "state": "not_started",
+      "evidence": ""
+    },
+    {
+      "id": "docs",
+      "title": "README and usage docs",
+      "description": "README: what/why, quickstart, config reference, output layout, sample images.",
+      "verification": "Commands in README executed verbatim and work.",
+      "depends_on": ["cli-pipeline"],
+      "state": "not_started",
+      "evidence": ""
+    }
+  ]
+}

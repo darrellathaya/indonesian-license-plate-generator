@@ -1,0 +1,738 @@
+{
+  "seed": 0,
+  "components": {
+    "this_repo": {
+      "plates": {
+        "n_files": 4,
+        "uniq_bgr_mean": 2.0,
+        "uniq_bgr_range": [
+          2,
+          2
+        ],
+        "std_mean": [
+          31.14,
+          39.65,
+          34.1
+        ],
+        "alpha_levels_mean": 2.0,
+        "alpha_levels_range": [
+          2,
+          2
+        ],
+        "dims": [
+          [
+            270,
+            860
+          ]
+        ],
+        "n_fully_transparent": 0
+      },
+      "numbers": {
+        "n_files": 10,
+        "uniq_bgr_mean": 1.0,
+        "uniq_bgr_range": [
+          1,
+          1
+        ],
+        "std_mean": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha_levels_mean": 209.3,
+        "alpha_levels_range": [
+          142,
+          243
+        ],
+        "dims": [
+          [
+            150,
+            84
+          ],
+          [
+            150,
+            86
+          ],
+          [
+            150,
+            88
+          ],
+          [
+            150,
+            89
+          ],
+          [
+            150,
+            90
+          ],
+          [
+            150,
+            91
+          ],
+          [
+            150,
+            92
+          ],
+          [
+            150,
+            93
+          ],
+          [
+            150,
+            95
+          ]
+        ],
+        "n_fully_transparent": 0
+      },
+      "letters": {
+        "n_files": 26,
+        "uniq_bgr_mean": 1.0,
+        "uniq_bgr_range": [
+          1,
+          1
+        ],
+        "std_mean": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha_levels_mean": 184.9,
+        "alpha_levels_range": [
+          52,
+          252
+        ],
+        "dims": [
+          [
+            150,
+            72
+          ],
+          [
+            150,
+            91
+          ],
+          [
+            150,
+            92
+          ],
+          [
+            150,
+            93
+          ],
+          [
+            150,
+            94
+          ],
+          [
+            150,
+            95
+          ],
+          [
+            150,
+            96
+          ],
+          [
+            150,
+            97
+          ],
+          [
+            150,
+            98
+          ],
+          [
+            150,
+            99
+          ],
+          [
+            150,
+            102
+          ],
+          [
+            150,
+            105
+          ],
+          [
+            150,
+            108
+          ]
+        ],
+        "n_fully_transparent": 0
+      },
+      "mini_numbers": {
+        "n_files": 11,
+        "uniq_bgr_mean": 1.0,
+        "uniq_bgr_range": [
+          1,
+          1
+        ],
+        "std_mean": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha_levels_mean": 114.2,
+        "alpha_levels_range": [
+          1,
+          163
+        ],
+        "dims": [
+          [
+            8,
+            8
+          ],
+          [
+            44,
+            25
+          ],
+          [
+            44,
+            26
+          ],
+          [
+            44,
+            27
+          ],
+          [
+            44,
+            28
+          ],
+          [
+            44,
+            29
+          ]
+        ],
+        "n_fully_transparent": 0
+      },
+      "dirt": {
+        "n_files": 60,
+        "uniq_bgr_mean": 2932.6,
+        "uniq_bgr_range": [
+          0,
+          24283
+        ],
+        "std_mean": [
+          9.77,
+          10.46,
+          12.08
+        ],
+        "alpha_levels_mean": 155.3,
+        "alpha_levels_range": [
+          1,
+          256
+        ],
+        "dims": [
+          [
+            176,
+            800
+          ]
+        ],
+        "n_fully_transparent": 15
+      },
+      "misc": {
+        "n_files": 9,
+        "uniq_bgr_mean": 133.3,
+        "uniq_bgr_range": [
+          1,
+          296
+        ],
+        "std_mean": [
+          31.28,
+          28.02,
+          24.99
+        ],
+        "alpha_levels_mean": 47.4,
+        "alpha_levels_range": [
+          3,
+          107
+        ],
+        "dims": [
+          [
+            22,
+            22
+          ],
+          [
+            26,
+            26
+          ],
+          [
+            44,
+            44
+          ]
+        ],
+        "n_fully_transparent": 0
+      }
+    },
+    "reference": {
+      "plates": {
+        "n_files": 1,
+        "uniq_bgr_mean": 19286.0,
+        "uniq_bgr_range": [
+          19286,
+          19286
+        ],
+        "std_mean": [
+          47.69,
+          49.08,
+          50.05
+        ],
+        "alpha_levels_mean": 35.0,
+        "alpha_levels_range": [
+          35,
+          35
+        ],
+        "dims": [
+          [
+            176,
+            800
+          ]
+        ],
+        "n_fully_transparent": 0
+      },
+      "numbers": {
+        "n_files": 9,
+        "uniq_bgr_mean": 465.0,
+        "uniq_bgr_range": [
+          122,
+          916
+        ],
+        "std_mean": [
+          11.28,
+          10.96,
+          10.67
+        ],
+        "alpha_levels_mean": 14.7,
+        "alpha_levels_range": [
+          9,
+          37
+        ],
+        "dims": [
+          [
+            122,
+            43
+          ],
+          [
+            122,
+            64
+          ],
+          [
+            122,
+            65
+          ],
+          [
+            122,
+            66
+          ],
+          [
+            122,
+            68
+          ]
+        ],
+        "n_fully_transparent": 0
+      },
+      "letters": {
+        "n_files": 32,
+        "uniq_bgr_mean": 296.2,
+        "uniq_bgr_range": [
+          1,
+          1268
+        ],
+        "std_mean": [
+          6.07,
+          5.87,
+          5.84
+        ],
+        "alpha_levels_mean": 99.2,
+        "alpha_levels_range": [
+          8,
+          230
+        ],
+        "dims": [
+          [
+            85,
+            124
+          ],
+          [
+            86,
+            125
+          ],
+          [
+            101,
+            87
+          ],
+          [
+            102,
+            125
+          ],
+          [
+            109,
+            62
+          ],
+          [
+            110,
+            102
+          ],
+          [
+            113,
+            116
+          ],
+          [
+            116,
+            96
+          ],
+          [
+            120,
+            95
+          ],
+          [
+            121,
+            78
+          ],
+          [
+            121,
+            130
+          ],
+          [
+            122,
+            91
+          ],
+          [
+            122,
+            93
+          ],
+          [
+            123,
+            79
+          ]
+        ],
+        "n_fully_transparent": 0
+      },
+      "mini_numbers": {
+        "n_files": 10,
+        "uniq_bgr_mean": 625.9,
+        "uniq_bgr_range": [
+          108,
+          1188
+        ],
+        "std_mean": [
+          15.86,
+          15.53,
+          15.49
+        ],
+        "alpha_levels_mean": 15.4,
+        "alpha_levels_range": [
+          9,
+          27
+        ],
+        "dims": [
+          [
+            44,
+            42
+          ],
+          [
+            104,
+            39
+          ],
+          [
+            104,
+            64
+          ]
+        ],
+        "n_fully_transparent": 0
+      },
+      "dirt": {
+        "n_files": 60,
+        "uniq_bgr_mean": 2932.6,
+        "uniq_bgr_range": [
+          0,
+          24283
+        ],
+        "std_mean": [
+          9.77,
+          10.46,
+          12.08
+        ],
+        "alpha_levels_mean": 155.3,
+        "alpha_levels_range": [
+          1,
+          256
+        ],
+        "dims": [
+          [
+            176,
+            800
+          ]
+        ],
+        "n_fully_transparent": 15
+      },
+      "misc": {
+        "n_files": 9,
+        "uniq_bgr_mean": 133.3,
+        "uniq_bgr_range": [
+          1,
+          296
+        ],
+        "std_mean": [
+          31.28,
+          28.02,
+          24.99
+        ],
+        "alpha_levels_mean": 47.4,
+        "alpha_levels_range": [
+          3,
+          107
+        ],
+        "dims": [
+          [
+            22,
+            22
+          ],
+          [
+            26,
+            26
+          ],
+          [
+            44,
+            44
+          ]
+        ],
+        "n_fully_transparent": 0
+      }
+    },
+    "exemplars": {
+      "reference glyph 5.png": {
+        "path": "components/numbers/5.png",
+        "h": 122,
+        "w": 64,
+        "uniq_bgr": 916,
+        "std": [
+          12.75,
+          12.73,
+          13.66
+        ],
+        "mean_bgr": [
+          11.6,
+          5.59,
+          9.48
+        ],
+        "alpha_levels": 37,
+        "fully_transparent": false
+      },
+      "this repo glyph 5.png": {
+        "path": "components/numbers/5.png",
+        "h": 150,
+        "w": 93,
+        "uniq_bgr": 1,
+        "std": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean_bgr": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "alpha_levels": 214,
+        "fully_transparent": false
+      },
+      "reference plate body": {
+        "path": "components/plates/plate.png",
+        "h": 176,
+        "w": 800,
+        "uniq_bgr": 19286,
+        "std": [
+          47.69,
+          49.08,
+          50.05
+        ],
+        "mean_bgr": [
+          185.81,
+          162.44,
+          150.28
+        ],
+        "alpha_levels": 35,
+        "fully_transparent": false
+      },
+      "this repo plate body (white)": {
+        "path": "components/plates/white.png",
+        "h": 270,
+        "w": 860,
+        "uniq_bgr": 2,
+        "std": [
+          44.21,
+          44.21,
+          44.21
+        ],
+        "mean_bgr": [
+          246.37,
+          246.37,
+          246.37
+        ],
+        "alpha_levels": 2,
+        "fully_transparent": false
+      }
+    }
+  },
+  "misc_band": {
+    "n": 50000,
+    "rate": 0.7021,
+    "plate_size": [
+      270,
+      860
+    ],
+    "main_band": [
+      34,
+      184
+    ]
+  },
+  "content": {
+    "n": 4000,
+    "plate_variant_mix": {
+      "black": 986,
+      "red": 1057,
+      "white": 985,
+      "yellow": 972
+    },
+    "expiry_plausible_window_yy": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "expiry_plausible_share": 0.0575,
+    "expiry_yy_histogram_grid": [
+      [
+        49,
+        35,
+        37,
+        35,
+        32,
+        47,
+        53,
+        44,
+        33,
+        42
+      ],
+      [
+        37,
+        40,
+        37,
+        29,
+        43,
+        36,
+        40,
+        57,
+        35,
+        32
+      ],
+      [
+        34,
+        47,
+        30,
+        43,
+        43,
+        42,
+        31,
+        47,
+        36,
+        31
+      ],
+      [
+        46,
+        39,
+        47,
+        43,
+        39,
+        33,
+        41,
+        43,
+        27,
+        40
+      ],
+      [
+        32,
+        43,
+        42,
+        39,
+        36,
+        52,
+        43,
+        49,
+        44,
+        51
+      ],
+      [
+        42,
+        42,
+        40,
+        45,
+        32,
+        28,
+        45,
+        41,
+        35,
+        42
+      ],
+      [
+        38,
+        35,
+        50,
+        42,
+        31,
+        39,
+        41,
+        44,
+        37,
+        45
+      ],
+      [
+        32,
+        40,
+        32,
+        45,
+        37,
+        41,
+        42,
+        36,
+        34,
+        43
+      ],
+      [
+        46,
+        51,
+        39,
+        41,
+        42,
+        40,
+        38,
+        41,
+        37,
+        40
+      ],
+      [
+        41,
+        46,
+        45,
+        39,
+        45,
+        40,
+        28,
+        42,
+        36,
+        41
+      ]
+    ],
+    "suffix_length_mix": {
+      "1": 0.2452,
+      "2": 0.2442,
+      "3": 0.5105
+    },
+    "number_length_mix": {
+      "1": 0.0003,
+      "2": 0.0075,
+      "3": 0.0935,
+      "4": 0.8988
+    }
+  }
+}

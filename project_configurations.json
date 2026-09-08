@@ -1,0 +1,223 @@
+{
+  "annotations_config": {
+    "0": [
+      16,
+      false
+    ],
+    "1": [
+      24,
+      false
+    ],
+    "2": [
+      32,
+      false
+    ],
+    "3": [
+      40,
+      false
+    ],
+    "4": [
+      48,
+      false
+    ],
+    "5": [
+      56,
+      false
+    ],
+    "6": [
+      64,
+      false
+    ],
+    "7": [
+      72,
+      false
+    ],
+    "8": [
+      80,
+      false
+    ],
+    "9": [
+      88,
+      false
+    ],
+    "A": [
+      96,
+      false
+    ],
+    "B": [
+      102,
+      false
+    ],
+    "C": [
+      108,
+      false
+    ],
+    "D": [
+      114,
+      false
+    ],
+    "E": [
+      120,
+      false
+    ],
+    "F": [
+      126,
+      false
+    ],
+    "G": [
+      132,
+      false
+    ],
+    "H": [
+      138,
+      false
+    ],
+    "I": [
+      144,
+      false
+    ],
+    "J": [
+      150,
+      false
+    ],
+    "K": [
+      156,
+      false
+    ],
+    "L": [
+      162,
+      false
+    ],
+    "M": [
+      168,
+      false
+    ],
+    "N": [
+      174,
+      false
+    ],
+    "O": [
+      180,
+      false
+    ],
+    "P": [
+      186,
+      false
+    ],
+    "Q": [
+      192,
+      false
+    ],
+    "R": [
+      198,
+      false
+    ],
+    "S": [
+      204,
+      false
+    ],
+    "T": [
+      210,
+      false
+    ],
+    "U": [
+      216,
+      false
+    ],
+    "V": [
+      222,
+      false
+    ],
+    "W": [
+      228,
+      false
+    ],
+    "X": [
+      234,
+      false
+    ],
+    "Y": [
+      240,
+      false
+    ],
+    "Z": [
+      246,
+      false
+    ],
+    "plate": [
+      8,
+      true
+    ]
+  },
+  "components": {
+    "backgrounds": "components/backgrounds/*.png",
+    "dirt": "components/dirt/*.png",
+    "letters": "components/letters/*.png",
+    "mini_numbers": "components/mini_numbers/*.png",
+    "misc": "components/misc/*.png",
+    "numbers": "components/numbers/*.png",
+    "plates": "components/plates/*.png"
+  },
+  "generator_config": {
+    "apply_dirt": true,
+    "apply_misc_noise": true,
+    "apply_transform": true,
+    "fill_background": true,
+    "img_per_package": 20,
+    "num_out_img": 40,
+    "output_directory": "output"
+  },
+  "noise_config": {
+    "dirt_probability": 0.5,
+    "misc_bounds": [],
+    "misc_max": 3,
+    "misc_probability": 0.4
+  },
+  "plate_config": {
+    "expiry_month_range": [
+      1,
+      12
+    ],
+    "expiry_year_range": [
+      0,
+      99
+    ],
+    "group_gap": 46,
+    "kerning": 10,
+    "main_height": 150,
+    "main_top": 34,
+    "mini_height": 44,
+    "mini_top": 196,
+    "side_margin": 46,
+    "suffix_lengths": [
+      1,
+      2,
+      3,
+      3
+    ],
+    "variant_weights": {
+      "black": 1,
+      "red": 1,
+      "white": 1,
+      "yellow": 1
+    }
+  },
+  "plate_template_config": {
+    "corner_radius_px": 18,
+    "frame_inset_px": 12,
+    "frame_width_px": 4,
+    "height_mm": 135,
+    "px_per_mm": 2,
+    "width_mm": 430
+  },
+  "transformations_config": {
+    "max_dalpha": 0.314159265359,
+    "max_dbeta": 0.314159265359,
+    "max_dgamma": 0.314159265359,
+    "max_dz": 3.5,
+    "output_size": [
+      1024,
+      1024
+    ]
+  }
+}

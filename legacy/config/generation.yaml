@@ -1,0 +1,60 @@
+# Indonesian License Plate Generator Configuration
+
+plate_format:
+  prefix_chars: 2
+  min_digits: 1
+  max_digits: 4
+  suffix_chars: 3
+  include_space: true
+  space_positions: [1, 5]
+
+template:
+  width: 440
+  height: 120
+  background_color: "black"
+  text_color: "white"
+  border_width: 4
+  border_color: "white"
+  font_family: "standard"
+  character_height_ratio: 0.65
+  character_width_ratio: 0.45
+  baseline_y_ratio: 0.72
+
+augmentation:
+  # Geometric
+  perspective_strength: 0.1
+  max_rotation_deg: 3.0
+  scale_range: [0.95, 1.05]
+  
+  # Photometric
+  gaussian_blur_prob: 0.2
+  motion_blur_prob: 0.15
+  jpeg_quality_range: [70, 95]
+  brightness_range: [0.8, 1.2]
+  contrast_range: [0.85, 1.15]
+  
+  # Weather/Degradation
+  rain_prob: 0.1
+  shadow_prob: 0.15
+  dirt_prob: 0.2
+  chromatic_aberration_prob: 0.08
+  
+  # Noise
+  sensor_noise_std: 0.01
+  salt_pepper_prob: 0.01
+
+generation:
+  num_samples: 50000
+  output_dir: "./output/indonesian_plates"
+  img_height: 64
+  img_width: 200
+  grayscale: true
+  split_ratios: [0.8, 0.1, 0.1]
+  export_formats: ["csv", "yolo"]
+  seed: 42
+  num_workers: 8
+  batch_size: 512
+  difficulty: "medium"
+  curriculum_steps: ["easy", "medium", "hard"]
+  export_formats: ["csv", "yolo", "voc"]  # Enable Pascal VOC
+  asset_dir: "./assets"                   # Point to your PNG folders
